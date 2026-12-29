@@ -1,0 +1,67 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tasca do Cais — Cardápio Digital (Demo Nod Start)</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif;background:#FAF6F0;color:#1F1612}
+.demo-bar{background:#0E1116;color:#fff;font-size:.82rem;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.demo-bar span{color:#B6F23A;font-weight:700}
+.demo-bar a{color:#fff;text-decoration:underline}
+header{background:linear-gradient(135deg,#4A180D,#9E3B22);color:#fff;padding:44px 20px 52px;border-radius:0 0 32px 32px}
+.w{max-width:760px;margin:auto}
+.badge{display:inline-block;background:#B6F23A;color:#1F1612;font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05;margin:0 0 10px}
+header p{margin:0 0 22px;opacity:.92;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:12px 22px;border-radius:99px;font-weight:700;text-decoration:none;background:#fff;color:#4A180D}
+.btn.wa{background:#25D366;color:#0E1116}
+.btn.out{background:transparent;color:#fff;border:1.5px solid #ffffff66}
+main{padding:36px 20px 64px}
+.destaque{background:#FFF;border:2px solid #E6D9C8;border-radius:22px;padding:22px;margin-bottom:32px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+.destaque strong{font-size:1.35rem;color:#9E3B22}
+h2{font-size:1.45rem;margin:28px 0 12px;padding-bottom:8px;border-bottom:2px solid #E6D9C8}
+.item{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #EDE3D5}
+.item small{display:block;color:#6E5D52;font-size:.9rem}
+.item b{font-size:1.1rem;white-space:nowrap;color:#4A180D}
+.info{margin-top:36px;background:#1F1612;color:#FAF6F0;border-radius:24px;padding:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.info h3{margin:0 0 6px;color:#B6F23A;font-size:1rem}
+.info p{margin:0;font-size:.95rem;opacity:.9}
+footer{text-align:center;padding:20px;color:#6E5D52;font-size:.88rem}
+</style></head><body>
+<div class="demo-bar"><div><span>DEMO NOD START (250€)</span> · Site de 1 página</div><a href="index.html#pacotes">Voltar à Nod Studio</a></div>
+<header><div class="w">
+<span class="badge">Aberto hoje · 12h00 às 22h30</span>
+<h1>Tasca do Cais</h1>
+<p>Cozinha tradicional portuguesa feita na hora, grelhados no carvão e pratos do dia junto ao rio.</p>
+<div class="btns">
+<a class="btn wa" href="#info" onclick="alert('Num site real, abre logo o WhatsApp do restaurante com mensagem pronta para reservar mesa!')">Reservar no WhatsApp</a>
+<a class="btn" href="tel:+351210000000">Ligar agora</a>
+<a class="btn out" href="#info">Horário e morada</a>
+</div></div></header>
+<main class="w">
+<div class="destaque"><div><small style="text-transform:uppercase;font-weight:700;color:#6E5D52">Menu Almoço (Seg a Sex)</small><div style="font-weight:700;font-size:1.15rem">Prato do dia + Bebida + Café</div></div><strong>8,50€</strong></div>
+
+<h2>Entradas</h2>
+<div class="item"><div><span>Pão rústico, azeitonas temperadas e manteiga de ervas</span></div><b>2,80€</b></div>
+<div class="item"><div><span>Amêijoas à Bulhão Pato</span><small>Coentros frescos, alho e vinho branco</small></div><b>11,50€</b></div>
+<div class="item"><div><span>Pica-pau do lombo</span><small>Com pickles caseiros e molho da casa</small></div><b>8,90€</b></div>
+
+<h2>Pratos Principais</h2>
+<div class="item"><div><span>Bacalhau à Brás da Tasca</span><small>Batata palha caseira, salsa fresca e azeitonas pretas</small></div><b>11,00€</b></div>
+<div class="item"><div><span>Bitoque à Casa</span><small>Vazia grelhada, ovo a cavalo, batata frita e arroz</small></div><b>9,50€</b></div>
+<div class="item"><div><span>Polvo à Lagareiro</span><small>Batata a murro, grelos salteados e azeite virgem extra</small></div><b>14,50€</b></div>
+<div class="item"><div><span>Secretos de Porco Preto</span><small>Grelhados no carvão com migas de broa</small></div><b>12,00€</b></div>
+
+<h2>Sobremesas &amp; Bebidas</h2>
+<div class="item"><div><span>Mousse de chocolate caseira</span></div><b>3,20€</b></div>
+<div class="item"><div><span>Arroz doce queimado na hora</span></div><b>3,00€</b></div>
+<div class="item"><div><span>Jarro de Vinho da Casa (0,5L) / Imperial</span></div><b>4,50€ / 1,40€</b></div>
+
+<div class="info" id="info">
+<div><h3>Horário</h3><p>Terça a Domingo: 12h00 – 15h30 e 19h00 – 22h30<br>Encerra à Segunda-feira</p></div>
+<div><h3>Onde estamos</h3><p>Rua do Cais 42, Almada<br>A 2 minutos do terminal fluvial</p></div>
+</div>
+</main>
+<footer>Site de demonstração criado pela <strong>Nod Studio</strong> · Exemplo do pacote Nod Start.</footer>
+</body></html>

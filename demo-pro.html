@@ -1,0 +1,105 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garagem 7 — Oficina Automóvel (Demo Nod Pro)</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;background:#F3F6FA;color:#111B2B}
+.demo-bar{background:#0E1116;color:#fff;font-size:.82rem;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.demo-bar span{color:#B6F23A;font-weight:700}
+.demo-bar a{color:#fff;text-decoration:underline}
+nav{background:#102038;color:#fff;padding:16px 20px;position:sticky;top:0;z-index:5}
+.nw{max-width:960px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:700;font-size:1.25rem;letter-spacing:-.02em}
+.brand b{color:#5DA9FF}
+.menu{display:flex;flex-wrap:wrap;gap:6px}
+.menu button{background:transparent;border:0;color:#CBD5E1;font:600 .92rem/1.2 inherit;padding:8px 13px;border-radius:99px;cursor:pointer}
+.menu button.on{background:#5DA9FF;color:#0B1626}
+.w{max-width:960px;margin:auto;padding:36px 20px 64px}
+.hero{background:linear-gradient(135deg,#102038,#234A7C);color:#fff;border-radius:28px;padding:clamp(28px,5vw,54px);margin-bottom:28px}
+.hero h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;margin:0 0 12px;max-width:16ch}
+.hero p{max-width:52ch;opacity:.9;margin:0 0 22px}
+.btn{display:inline-block;background:#5DA9FF;color:#0B1626;border:0;font:700 1rem/1.2 inherit;padding:14px 24px;border-radius:99px;cursor:pointer;text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #DCE4F0;border-radius:20px;padding:22px}
+.card h3{margin:0 0 6px;font-size:1.15rem}
+.card p{margin:0;color:#475569;font-size:.95rem}
+.tag{display:inline-block;background:#E0EEFF;color:#102038;font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:99px;margin-bottom:10px}
+.gal-card{background:#fff;border:1px solid #DCE4F0;border-radius:20px;overflow:hidden}
+.shot{height:150px;background:linear-gradient(135deg,#1E293B,#3B82F6);color:#fff;display:flex;align-items:flex-end;padding:16px;font-weight:700}
+.gal-card div:last-child{padding:18px}
+form{display:grid;gap:14px;max-width:560px;background:#fff;padding:26px;border-radius:22px;border:1px solid #DCE4F0}
+input,select,textarea{width:100%;font:inherit;padding:11px 13px;border:1.5px solid #CBD5E1;border-radius:10px}
+.page{display:none}.page.on{display:block}
+footer{text-align:center;padding:24px;color:#64748B;font-size:.88rem}
+</style></head><body>
+<div class="demo-bar"><div><span>DEMO NOD PRO (500€)</span> · 5 páginas + galeria + orçamento</div><a href="index.html#pacotes">Voltar à Nod Studio</a></div>
+<nav><div class="nw"><div class="brand">GARAGEM<b>7</b></div><div class="menu" id="menu">
+<button type="button" class="on" data-pg="inicio">Início</button>
+<button type="button" data-pg="servicos">Serviços</button>
+<button type="button" data-pg="trabalhos">Trabalhos</button>
+<button type="button" data-pg="sobre">Sobre</button>
+<button type="button" data-pg="orcamento">Pedir Orçamento</button>
+</div></div></nav>
+
+<main class="w">
+<section class="page on" id="inicio">
+<div class="hero">
+<h1>Mecânica transparente, sem surpresas na fatura.</h1>
+<p>Revisões multimarca, diagnóstico eletrónico e pré-inspeção em Corroios. Explicamos tudo antes de mexer no carro.</p>
+<button type="button" class="btn" onclick="go('orcamento')">Pedir orçamento grátis</button>
+</div>
+<div class="grid">
+<div class="card"><span class="tag">Rapidez</span><h3>Revisão no próprio dia</h3><p>Marcação por hora para não ficares dias sem viatura.</p></div>
+<div class="card"><span class="tag">Garantia</span><h3>Peças de origem</h3><p>Mantém a garantia de fábrica da tua viatura com fatura discriminada.</p></div>
+<div class="card"><span class="tag">Google 4.9★</span><h3>+180 clientes locais</h3><p>Oficina recomendada na margem sul pelo atendimento direto.</p></div>
+</div>
+</section>
+
+<section class="page" id="servicos">
+<h2>Serviços e preços base</h2>
+<div class="grid">
+<div class="card"><span class="tag">Desde 85€</span><h3>Revisão Oficial</h3><p>Mudança de óleo, filtro de óleo, filtro de ar e verificação de 30 pontos de segurança.</p></div>
+<div class="card"><span class="tag">30€</span><h3>Diagnóstico Eletrónico</h3><p>Leitura completa de erros na centralina com relatório impresso.</p></div>
+<div class="card"><span class="tag">Sob consulta</span><h3>Travões e Suspensão</h3><p>Substituição de pastilhas, discos, amortecedores e alinhamento de direção.</p></div>
+<div class="card"><span class="tag">45€</span><h3>Carregamento Ar Condicionado</h3><p>Recarga de gás, teste de fugas e higienização do circuito.</p></div>
+</div>
+</section>
+
+<section class="page" id="trabalhos">
+<h2>Trabalhos recentes na oficina</h2>
+<div class="grid">
+<div class="gal-card"><div class="shot">BMW Série 3 · Kit Distribuição</div><div><h3>Substituição de corrente e bomba de água</h3><p>Trabalho concluído em 24h com peças OEM e teste de estrada.</p></div></div>
+<div class="gal-card"><div class="shot" style="background:linear-gradient(135deg,#0F172A,#0284C7)">VW Golf · Travagem Completa</div><div><h3>Discos ventilados e pastilhas frente/trás</h3><p>Purga total do sistema hidráulico e verificação em banco de ensaio.</p></div></div>
+<div class="gal-card"><div class="shot" style="background:linear-gradient(135deg,#1E293B,#475569)">Restauro de Óticas</div><div><h3>Polimento e proteção UV</h3><p>Recuperação de transparência para aprovação imediata na inspeção periódica.</p></div></div>
+</div>
+</section>
+
+<section class="page" id="sobre">
+<h2>Sobre a Garagem 7</h2>
+<div class="card">
+<h3>15 anos de experiência multimarca</h3>
+<p style="margin-bottom:12px">Fundada em 2011, a Garagem 7 nasceu para acabar com orçamentos confusos. Mostramos sempre as peças substituídas e enviamos foto ou vídeo por WhatsApp se detetarmos algum desgaste extra durante a revisão.</p>
+<p><strong>Horário:</strong> Segunda a Sexta, 08h30 às 18h30 · <strong>Morada:</strong> Zona Industrial de Santa Marta, Corroios.</p>
+</div>
+</section>
+
+<section class="page" id="orcamento">
+<h2>Pedir orçamento rápido</h2>
+<form onsubmit="event.preventDefault();alert('Demonstração: no site final este pedido segue direto para o email ou WhatsApp da oficina!')">
+<label>O teu nome<input required placeholder="Ex.: Rui Silva"></label>
+<label>Marca, modelo e ano do carro<input required placeholder="Ex.: Renault Clio 2018 1.5 dCi"></label>
+<label>Serviço pretendido<select><option>Revisão periódica</option><option>Diagnóstico / Luz no painel</option><option>Travões ou Pneus</option><option>Outro assunto</option></select></label>
+<label>Telemóvel ou Email<input required placeholder="910 000 000"></label>
+<button class="btn" type="submit">Enviar pedido de orçamento</button>
+</form>
+</section>
+</main>
+<footer>Site de demonstração criado pela <strong>Nod Studio</strong> · Exemplo do pacote Nod Pro (5 páginas).</footer>
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+  document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.pg===id));
+}
+document.querySelectorAll('#menu button').forEach(b=>b.onclick=()=>go(b.dataset.pg));
+</script></body></html>

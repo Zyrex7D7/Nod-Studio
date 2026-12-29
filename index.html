@@ -1,13 +1,12 @@
 <!doctype html><html lang="pt-PT"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nod Studio | Sites para negócios locais</title>
-<meta name="claude:search" content="Site de apresentação da Nod Studio, um estúdio que cria sites para negócios locais. Inclui uma demonstração interativa por tipo de negócio, pacotes com preços, processo, perguntas frequentes e um pedido de proposta por email.">
+<meta name="claude:search" content="Site de apresentação da Nod Studio, um estúdio que cria sites para negócios locais. Inclui demonstrações reais por pacote e setor, pacotes com preços, processo, perguntas frequentes e pedido de proposta por email.">
 <meta name="description" content="Sites rápidos para negócios locais: horário, preços e contacto no telemóvel. Pede um orçamento grátis.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230E1116%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2739%27%20r%3D%2713%27%20fill%3D%27none%27%20stroke%3D%27%23B6F23A%27%20stroke-width%3D%279%27/%3E%3Cpath%20d%3D%27M20%2018L32%2010L44%2018%27%20fill%3D%27none%27%20stroke%3D%27%23B6F23A%27%20stroke-width%3D%273%27/%3E%3Cg%20fill%3D%27%23B6F23A%27%3E%3Ccircle%20cx%3D%2720%27%20cy%3D%2718%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2710%27%20r%3D%274%27/%3E%3Ccircle%20cx%3D%2744%27%20cy%3D%2718%27%20r%3D%274%27/%3E%3C/g%3E%3C/svg%3E">
 <meta property="og:type" content="website"><meta property="og:locale" content="pt_PT">
 <meta property="og:title" content="Nod Studio | Sites para negócios locais">
 <meta property="og:description" content="Sites rápidos para negócios locais: horário, preços e contacto no telemóvel. Pede um orçamento grátis.">
-<!-- Trocar pelo domínio real depois de publicar -->
 <meta property="og:url" content="https://nodstudio.pt/"><meta property="og:image" content="https://nodstudio.pt/og.png">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -185,7 +184,7 @@ section {
   grid-column: 1/-1;
   list-style: none;
   padding: 0;
-  margin: 0 0 8px;
+  margin: 0 0 10px;
   color: var(--mut);
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
@@ -196,9 +195,41 @@ section {
   font-weight: 700;
   color: var(--blue)
 }
-.plan a {
-  justify-self: start;
-  font-weight: 600
+.plan-actions {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 4px
+}
+.plan-actions a {
+  font-weight: 700
+}
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 700 .9rem/1.2 "Schibsted Grotesk",system-ui,sans-serif;
+  padding: 8px 15px;
+  border-radius: 99px;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background .2s,color .2s,transform .2s
+}
+.demo-pill:hover {
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-1px)
+}
+.demo-pill b {
+  font-size: .75rem;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: #b6f23a;
+  color: #0e1116
 }
 .price {
   font-weight: 700;
@@ -378,10 +409,6 @@ header .phone {
 .plan {
   transition: transform .25s
 }
-.blocks div:hover {
-  transform: translateY(-10px) rotate(-2deg);
-  transform: none
-}
 .plan:hover {
   transform: translateX(12px)
 }
@@ -449,141 +476,84 @@ header .phone {
   transform: scaleX(0);
   z-index: 9
 }
-.ex {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
-  gap: 24px
-}
-.card {
-  background: 0 0;
-  border: 0;
-  padding: 0;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: transform .3s
-}
-.card:hover {
-  transform: translateY(-8px)
-}
-.dev {
-  position: relative;
-  display: block;
-  padding: 0 26px 14px 0
-}
-.pc {
-  display: block;
-  border: 8px solid #222;
-  border-radius: 14px;
-  height: 190px;
-  padding: 22px;
-  color: #fff;
-  background: var(--g)
-}
-.mob {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 86px;
-  height: 150px;
-  border: 5px solid #222;
-  border-radius: 18px;
-  padding: 22px 8px;
-  color: #fff;
-  background: var(--g);
-  font-size: .75rem;
-  line-height: 1.2
-}
-.pc b {
-  display: block;
-  font-size: 1.7rem;
-  line-height: 1.1;
-  max-width: 11ch
-}
-.pc i {
-  display: inline-block;
-  margin-top: 12px;
-  background: #fff;
-  color: #111;
-  font-style: normal;
-  font-size: .8rem;
-  padding: 5px 14px;
-  border-radius: 20px
-}
 dialog {
-  width: min(960px,96vw);
-  height: 90vh;
+  width: min(1080px,96vw);
+  height: 92vh;
   padding: 0;
   border: 0;
-  border-radius: 16px;
-  background: #dde;
-  color: #141414
+  border-radius: 18px;
+  background: #1b1d24;
+  color: #141414;
+  overflow: hidden
+}
+dialog[open] {
+  display: flex;
+  flex-direction: column
 }
 dialog::backdrop {
   background: #000c
 }
 .bar {
-  position: sticky;
-  top: 0;
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
-  padding: 10px;
-  background: #111;
-  z-index: 2
+  padding: 10px 14px;
+  background: #0e1116;
+  color: #fff;
+  border-bottom: 1px solid #ffffff1a
 }
-.bar button {
-  font: inherit;
+.bar button,
+.bar a {
+  font: 600 .9rem/1.2 "Schibsted Grotesk",system-ui,sans-serif;
   border: 0;
   border-radius: 20px;
-  padding: 6px 16px;
-  cursor: pointer
+  padding: 7px 15px;
+  cursor: pointer;
+  text-decoration: none;
+  background: #272b36;
+  color: #fff
+}
+.bar button.on {
+  background: #b6f23a;
+  color: #0e1116
+}
+.bar a {
+  background: transparent;
+  border: 1px solid #ffffff44
+}
+.bar strong {
+  font-size: .9rem;
+  color: #b6f23a;
+  margin-right: 6px
 }
 #x {
-  margin-left: auto
-}
-#site {
+  margin-left: auto;
   background: #fff;
-  margin: auto;
-  container-type: inline-size
+  color: #0e1116
 }
-#site.tel {
-  max-width: 390px
+.frame-wrap {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0;
+  overflow: hidden;
+  background: #1b1d24
 }
-.sh {
-  background: var(--g);
-  color: #fff;
-  padding: 48px 24px 72px;
-  position: relative
+.frame-wrap.tel {
+  padding: 16px
 }
-.sh small {
-  font-weight: 700
+#demo-frame {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #fff;
+  transition: width .25s ease,border-radius .25s ease
 }
-.sh h3 {
-  font-size: clamp(2rem,9cqw,4.5rem);
-  margin: 40px 0 16px;
-  max-width: 12ch;
-  line-height: 1.05
-}
-.sc {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
-  gap: 14px;
-  padding: 24px
-}
-.sc div {
-  background: #f2f2f5;
-  border-radius: 14px;
-  padding: 18px
-}
-.sc strong {
-  display: block;
-  font-size: 1.5rem
-}
-.sf {
-  padding: 24px;
-  background: #141414;
-  color: #fff
+.frame-wrap.tel #demo-frame {
+  width: min(390px,100%);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px #0009
 }
 .devs {
   position: relative;
@@ -703,14 +673,6 @@ header .devs .phone {
   margin-top: 8px;
   padding: 6px
 }
-.sh svg {
-  position: absolute;
-  right: 5%;
-  bottom: 24px;
-  width: 28cqw;
-  max-width: 260px;
-  opacity: .35
-}
 .blocks .pic {
   width: min(330px,100%);
   margin: 20px 0 24px auto;
@@ -816,78 +778,144 @@ header .devs .phone {
   }
 }
 #contacto {
-  background: #b6f23a;
-  color: #141414;
-  border-radius: 32px;
+  background: radial-gradient(circle at 90% 10%,#ccff4d 0%,#b6f23a 55%,#a3e026 100%);
+  color: #0e1116;
+  border-radius: 36px;
+  border: 2px solid #0e1116;
+  box-shadow: 0 24px 60px -15px #00000066;
   margin-top: 80px;
-  padding: clamp(28px,6vw,64px)
+  padding: clamp(32px,6vw,68px);
+  position: relative
+}
+#contacto .kicker {
+  display: inline-block;
+  background: #0e1116;
+  color: #b6f23a;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 99px;
+  margin-bottom: 18px
 }
 #contacto h2 {
-  font-size: clamp(3.5rem,13vw,8rem);
-  line-height: .95;
-  margin: 0 0 24px
+  font-size: clamp(3.2rem,11vw,6.8rem);
+  line-height: .94;
+  letter-spacing: -.035em;
+  margin: 0 0 32px
 }
 #f {
   display: block
 }
 .frase {
-  font-size: clamp(1.5rem,3.8vw,2.5rem);
+  font-size: clamp(1.3rem,3vw,2.05rem);
   font-weight: 700;
-  line-height: 2;
+  line-height: 2.05;
+  letter-spacing: -.015em;
   margin: 0
 }
 #f .frase input,
 #f .frase select {
   display: inline-block;
+  vertical-align: baseline;
   width: auto;
   max-width: 100%;
   font: inherit;
-  line-height: 1.3;
-  color: #3b2366;
-  background: 0 0;
-  border: 0;
-  border-bottom: 4px solid #141414;
-  border-radius: 0;
-  padding: 0 6px
+  font-size: .92em;
+  line-height: 1.25;
+  color: #0e1116;
+  background: #0e111614;
+  border: 2px solid #0e111633;
+  border-radius: 14px;
+  padding: 4px 14px;
+  margin: 0 4px;
+  transition: background .2s,border-color .2s,transform .2s
 }
-#f .frase input {
-  width: 11ch
+#f .frase input:hover,
+#f .frase select:hover {
+  background: #0e111622;
+  border-color: #0e1116
+}
+#f .frase input:focus,
+#f .frase select:focus {
+  background: #fff;
+  border-color: #0e1116;
+  outline: none;
+  transform: translateY(-1px)
+}
+#f .frase input[name=n] {
+  width: 12ch
 }
 #f .frase input[name=b] {
-  width: 14ch
+  width: 15.5ch
+}
+#f .frase select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 38px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%230E1116' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center
 }
 #f textarea {
-  margin-top: 24px;
+  margin-top: 30px;
   width: 100%;
-  font: inherit;
+  font: 500 1.05rem/1.55 "Schibsted Grotesk",system-ui,sans-serif;
+  background: #ffffffeb;
+  color: #0e1116;
+  border: 2px solid #0e11161f;
+  border-radius: 22px;
+  padding: 20px 22px;
+  resize: vertical;
+  transition: border-color .2s,background .2s,box-shadow .2s
+}
+#f textarea::placeholder {
+  color: #4b5563
+}
+#f textarea:focus {
   background: #fff;
-  color: #141414;
-  border: 0;
-  border-radius: 18px;
-  padding: 18px
+  border-color: #0e1116;
+  box-shadow: 0 10px 25px -10px #0e111640;
+  outline: none
 }
 .fim {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 18px 24px;
   align-items: center;
-  margin-top: 24px
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1.5px solid #0e111622
 }
 #f .btn {
-  background: #141414;
-  color: #fff;
-  font-size: 1.2rem;
-  padding: 18px 40px
+  background: #0e1116;
+  color: #b6f23a;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 18px 38px;
+  border-radius: 99px
 }
-#contacto a {
-  color: #141414;
-  font-weight: 700
+#contacto .fim a {
+  color: #0e1116;
+  font-weight: 700;
+  font-size: 1.02rem;
+  text-decoration: none;
+  border-bottom: 2px solid #0e111655;
+  padding-bottom: 2px;
+  transition: border-color .2s
+}
+#contacto .fim a:hover {
+  border-color: #0e1116
 }
 #f input::placeholder {
-  color: #3f5214
+  color: #0e111688;
+  opacity: 1
 }
 #contacto :focus-visible {
-  outline: #141414 solid 3px
+  outline: #0e1116 solid 3px;
+  outline-offset: 3px
 }
 header > .w {
   position: relative;
@@ -987,7 +1015,7 @@ button.phone {
   display: block
 }
 #aviso {
-  margin: 16px 0 0;
+  margin: 18px 0 0;
   font-weight: 600
 }
 #copiar {
@@ -1021,7 +1049,7 @@ html,body{overflow-x:clip}
 <h1>Os teus clientes a <mark>um clique</mark> <mark id="rot">da tua porta.</mark></h1>
 <p>Para quem tem uma barbearia, um café ou uma oficina e quer que os clientes encontrem o horário, os preços e o contacto no telemóvel.</p>
 <a class="btn" href="#contacto">Pedir um orçamento</a>
-<p style="margin:32px 0 0">Espreita um exemplo:</p>
+<p style="margin:32px 0 0">Espreita um exemplo real por pacote:</p>
 <div class="tabs" id="tabs"></div></div>
 <div class="devs"><button type="button" class="lap" id="lap" aria-label="Abrir o site de exemplo no computador"><span class="web" id="web"></span><span class="base"></span></button><button type="button" class="phone" id="phone" aria-label="Abrir o site de exemplo no telemóvel"></button></div></div></header>
 <div class="mq" aria-hidden="true"><div><span>Barbearias</span><span>Cafés</span><span>Restaurantes</span><span>Estética</span><span>Oficinas</span><span>Personal trainers</span><span>Lojas</span><span>Barbearias</span><span>Cafés</span><span>Restaurantes</span><span>Estética</span><span>Oficinas</span><span>Personal trainers</span><span>Lojas</span><span>Barbearias</span><span>Cafés</span><span>Restaurantes</span><span>Estética</span><span>Oficinas</span><span>Personal trainers</span><span>Lojas</span><span>Barbearias</span><span>Cafés</span><span>Restaurantes</span><span>Estética</span><span>Oficinas</span><span>Personal trainers</span><span>Lojas</span></div></div><main class="w">
@@ -1029,12 +1057,12 @@ html,body{overflow-x:clip}
 <div style="--b:#B6F23A"><figure class="pic" role="img" aria-label="Exemplo de ecrã com horário e preços"><b>Navalha 21</b><span class="ok">Aberto até às 20h</span><p><span>Corte</span><b>12€</b></p><p><span>Barba</span><b>8€</b></p><p><span>Corte e barba</span><b>18€</b></p><span class="gal"><i></i><i></i><i></i></span><span class="bt">Marcar hora</span></figure><h3>Mostra</h3><p>Fotos, preços e horário sempre à mão, sem perguntarem por mensagem.</p><ul class="mais"><li>Preços e serviços atualizados</li><li>Galeria com os teus trabalhos</li><li>Horário e dias de folga</li><li>Quem és e onde estás</li></ul></div>
 <div style="--b:#FFB4D2"><figure class="pic" role="img" aria-label="Exemplo de botões para ligar, WhatsApp e mapa"><span class="bt">Ligar agora</span><span class="bt g">WhatsApp</span><span class="bt">Como chegar</span><span class="bt o">Ver Instagram</span><p><span>Segunda a sábado</span><b>10h às 20h</b></p></figure><h3>Liga</h3><p>Um toque para telefonar, abrir o WhatsApp ou chegar pelo mapa.</p><ul class="mais"><li>Chamada com um só toque</li><li>WhatsApp com mensagem pronta</li><li>Direções no Google Maps</li><li>Ligação ao teu Instagram</li></ul></div>
 <div style="--b:#C9B8FF"><figure class="pic" role="img" aria-label="Exemplo de resumo mensal com gráfico de visitas"><b>Este mês (exemplo)</b><span class="bars"><i style="height:35%"></i><i style="height:50%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:95%"></i></span><p><span>Visitas</span><b>240</b></p><p><span>Cliques para ligar</span><b>31</b></p><p><span>Cliques no WhatsApp</span><b>18</b></p><p><span>Página mais vista</span><b>Preços</b></p></figure><h3>Conta</h3><p>Com o Nod Care, recebes todos os meses as visitas e os cliques.</p><ul class="mais"><li>Quantas pessoas visitaram</li><li>Quantas carregaram para ligar</li><li>Que páginas viram mais</li><li>O que vale a pena melhorar</li></ul></div></div></section>
-<dialog id="dlg" aria-label="Site de exemplo"><div class="bar"><button type="button" id="vpc">PC</button><button type="button" id="vtel">Telemóvel</button><button type="button" id="x">Fechar</button></div><div id="site"></div></dialog>
+<dialog id="dlg" aria-label="Site de exemplo"><div class="bar"><strong id="dtitle">Demo</strong><button type="button" id="vpc" class="on">PC</button><button type="button" id="vtel">Telemóvel</button><a id="dext" href="demo-start.html" target="_blank" rel="noopener">Abrir site ↗</a><button type="button" id="x">Fechar</button></div><div class="frame-wrap" id="fwrap"><iframe id="demo-frame" title="Demonstração de site"></iframe></div></dialog>
 <div class="mq m2" aria-hidden="true"><div><span>Mais chamadas</span><span>Mais mensagens</span><span>Mais visitas</span><span>Menos perguntas repetidas</span><span>Mais chamadas</span><span>Mais mensagens</span><span>Mais visitas</span><span>Menos perguntas repetidas</span><span>Mais chamadas</span><span>Mais mensagens</span><span>Mais visitas</span><span>Menos perguntas repetidas</span><span>Mais chamadas</span><span>Mais mensagens</span><span>Mais visitas</span><span>Menos perguntas repetidas</span><span>Mais chamadas</span><span>Mais mensagens</span><span>Mais visitas</span><span>Menos perguntas repetidas</span><span>Mais chamadas</span><span>Mais mensagens</span><span>Mais visitas</span><span>Menos perguntas repetidas</span></div></div><section id="pacotes"><h2>Quanto custa</h2><div>
-<article class="plan"><div class="plan-head"><h3>Nod Start</h3><span class="tag">3 a 5 dias úteis</span></div><div class="price">250€</div><p class="ideal">Ideal para negócios locais que precisam de presença imediata no telemóvel (barbearias, cafés, oficinas, lojas de bairro).</p><ul><li>Site de 1 página rápida e leve</li><li>Tabela de preços e serviços</li><li>Horário de funcionamento e dias de folga</li><li>Botão direto para WhatsApp, chamada e Google Maps</li><li>Ligação ao Instagram</li><li>1 ronda de ajustes incluída</li></ul><a href="#contacto" data-p="Nod Start">Escolher este</a></article>
-<article class="plan"><div class="plan-head"><h3>Nod Pro</h3><span class="tag">5 a 10 dias úteis</span></div><div class="price">500€</div><p class="ideal">Ideal para negócios estabelecidos que querem mostrar trabalhos, explicar serviços com detalhe e ganhar visibilidade no Google.</p><ul><li>Tudo o que está no Nod Start</li><li>Até 5 páginas separadas (Início, Serviços, Galeria, Sobre, Contactos)</li><li>Galeria de fotos otimizada</li><li>Formulário de pedido de orçamento ou contacto</li><li>Configuração base para pesquisas locais no Google (SEO local)</li><li>2 rondas de ajustes incluídas</li></ul><a href="#contacto" data-p="Nod Pro">Escolher este</a></article>
-<article class="plan"><div class="plan-head"><h3>Nod Max</h3><span class="tag">1 a 2 semanas</span></div><div class="price">desde 900€</div><p class="ideal">Ideal para negócios que precisam de automatizar marcações, mostrar catálogo extenso ou funcionalidades à medida.</p><ul><li>Tudo o que está no Nod Pro</li><li>Integração de sistema de marcações, reservas ou catálogo</li><li>Redação e organização dos textos do site incluída</li><li>Estrutura e secções desenhadas à medida do negócio</li><li>3 rondas de ajustes incluídas</li></ul><a href="#contacto" data-p="Nod Max">Escolher este</a></article>
-<article class="plan"><div class="plan-head"><h3>Nod Care</h3><span class="tag">Opcional · contínuo</span></div><div class="price">25€/mês</div><p class="ideal">Para donos de negócio que não querem preocupar-se com a parte técnica nem com atualizações do dia a dia.</p><ul><li>Alojamento rápido e monitorização técnica</li><li>Apoio direto para pequenas alterações (preços, fotos ou horários)</li><li>Relatório mensal simples de visitas e cliques (chamadas e WhatsApp)</li></ul><a href="#contacto" data-p="Nod Care">Escolher este</a></article></div>
+<article class="plan"><div class="plan-head"><h3>Nod Start</h3><span class="tag">3 a 5 dias úteis</span></div><div class="price">250€</div><p class="ideal">Ideal para negócios locais que precisam de presença imediata no telemóvel (restaurantes, cafés, barbearias, lojas de bairro).</p><ul><li>Site de 1 página rápida e leve</li><li>Tabela de preços e serviços ou cardápio</li><li>Horário de funcionamento e dias de folga</li><li>Botão direto para WhatsApp, chamada e Google Maps</li><li>Ligação ao Instagram</li><li>1 ronda de ajustes incluída</li></ul><div class="plan-actions"><a href="#contacto" data-p="Nod Start (250€)">Escolher este</a><button type="button" class="demo-pill" data-demo="Restaurante">Ver demo: Restaurante <b>Start</b></button></div></article>
+<article class="plan"><div class="plan-head"><h3>Nod Pro</h3><span class="tag">5 a 10 dias úteis</span></div><div class="price">500€</div><p class="ideal">Ideal para negócios estabelecidos que querem mostrar trabalhos, explicar serviços com detalhe e ganhar visibilidade no Google.</p><ul><li>Tudo o que está no Nod Start</li><li>Até 5 páginas separadas (Início, Serviços, Galeria, Sobre, Contactos)</li><li>Galeria de fotos otimizada</li><li>Formulário de pedido de orçamento ou contacto</li><li>Configuração base para pesquisas locais no Google (SEO local)</li><li>2 rondas de ajustes incluídas</li></ul><div class="plan-actions"><a href="#contacto" data-p="Nod Pro (500€)">Escolher este</a><button type="button" class="demo-pill" data-demo="Oficina">Ver demo: Oficina Auto <b>Pro</b></button></div></article>
+<article class="plan"><div class="plan-head"><h3>Nod Max</h3><span class="tag">1 a 2 semanas</span></div><div class="price">desde 900€</div><p class="ideal">Ideal para negócios que precisam de automatizar marcações, mostrar catálogo extenso ou funcionalidades à medida.</p><ul><li>Tudo o que está no Nod Pro</li><li>Integração de sistema de marcações, reservas ou catálogo</li><li>Redação e organização dos textos do site incluída</li><li>Estrutura e secções desenhadas à medida do negócio</li><li>3 rondas de ajustes incluídas</li></ul><div class="plan-actions"><a href="#contacto" data-p="Nod Max (desde 900€)">Escolher este</a><button type="button" class="demo-pill" data-demo="Barbearia">Ver demo: Barbearia <b>Max</b></button></div></article>
+<article class="plan"><div class="plan-head"><h3>Nod Care</h3><span class="tag">Opcional · contínuo</span></div><div class="price">25€/mês</div><p class="ideal">Para donos de negócio que não querem preocupar-se com a parte técnica nem com atualizações do dia a dia.</p><ul><li>Alojamento rápido e monitorização técnica</li><li>Apoio direto para pequenas alterações (preços, fotos ou horários)</li><li>Relatório mensal simples de visitas e cliques (chamadas e WhatsApp)</li></ul><div class="plan-actions"><a href="#contacto" data-p="Nod Care (25€/mês)">Escolher este</a></div></article></div>
 <p class="nota-precos"><strong>Transparência total:</strong> Pagamento 50% na adjudicação e 50% na entrega, antes da publicação. O domínio (ex.: <em>oseunegocio.pt</em>, ~12€ a 15€/ano) fica sempre em teu nome e não tens mensalidades obrigatórias.</p></section>
 <section id="processo"><h2>Como trabalhamos</h2><ol>
 <li><h3>Conversa</h3>Percebemos o teu negócio e o que precisas.</li>
@@ -1045,21 +1073,63 @@ html,body{overflow-x:clip}
 <details><summary>Quanto tempo demora?</summary><p>Entre 3 a 5 dias úteis no Nod Start e 5 a 10 dias úteis no Nod Pro, após entrega das fotos e informações do negócio. O prazo fica escrito na proposta.</p></details>
 <details><summary>Preciso de já ter um domínio?</summary><p>Não. Ajudamos a escolher e a registar o domínio em teu nome (cerca de 12€ a 15€/ano), e o custo é indicado na proposta.</p></details>
 <details><summary>O Nod Care é obrigatório?</summary><p>Não. Sem o Nod Care o teu site pode ficar num alojamento gratuito sem mensalidades. O plano existe apenas para quem quer apoio contínuo e alterações incluídas.</p></details></section>
-<section id="contacto"><h2>Bora falar?</h2><form id="f">
-<p class="frase">Olá! Sou <input name="n" required placeholder="o teu nome" aria-label="O teu nome"> e o meu negócio é <input name="b" required placeholder="nome do negócio" aria-label="Nome do negócio">. Quero saber mais sobre <select name="p" id="p" aria-label="Pacote"><option>Ainda não sei</option><option>Nod Start</option><option>Nod Pro</option><option>Nod Max</option><option>Nod Care</option></select>.</p>
-<textarea name="m" rows="2" placeholder="Queres acrescentar alguma coisa?" aria-label="Mensagem"></textarea>
-<div class="fim"><button class="btn">Enviar por email</button><a href="mailto:contactonodstudio@gmail.com">contactonodstudio@gmail.com</a></div><p id="aviso" role="status" hidden>Se o email não abriu: <a id="gmail" target="_blank" rel="noopener">abrir no Gmail</a> ou <button type="button" id="copiar">copiar a mensagem</button></p></form></section>
+<section id="contacto">
+<span class="kicker">Orçamento grátis</span>
+<h2>Bora falar?</h2>
+<form id="f">
+<p class="frase">Olá! Sou <input name="n" required placeholder="o teu nome" aria-label="O teu nome"> e o meu negócio é <input name="b" required placeholder="nome do negócio" aria-label="Nome do negócio">. Quero saber mais sobre <select name="p" id="p" aria-label="Pacote"><option>Ainda não sei</option><option>Nod Start (250€)</option><option>Nod Pro (500€)</option><option>Nod Max (desde 900€)</option><option>Nod Care (25€/mês)</option></select>.</p>
+<textarea name="m" rows="3" placeholder="Queres acrescentar alguma coisa?" aria-label="Mensagem"></textarea>
+<div class="fim"><button class="btn">Enviar por email</button><a href="mailto:contactonodstudio@gmail.com">contactonodstudio@gmail.com</a></div>
+<p id="aviso" role="status" hidden>Se o email não abriu: <a id="gmail" target="_blank" rel="noopener">abrir no Gmail</a> ou <button type="button" id="copiar">copiar a mensagem</button></p>
+</form>
+</section>
 </main><footer><div class="w">Nod Studio. O ponto de ligação do teu negócio.</div></footer>
 <script>
-const D={"Barbearia":["#1F3A5F","Corte certo, sem esperas.",[["Corte","12€"],["Barba","8€"],["Corte e barba","18€"]],"Marcar hora"],
-"Café":["#7A4320","O teu café de todos os dias.",[["Café","0,90€"],["Tosta mista","3,50€"],["Menu pequeno-almoço","4,50€"]],"Ver o menu"],
-"Estética":["#7B2D5E","Um tempo só para ti.",[["Manicure","15€"],["Limpeza de pele","35€"],["Sobrancelhas","9€"]],"Fazer marcação"],
-"Oficina":["#9B2C1F","O teu carro em boas mãos.",[["Revisão","desde 80€"],["Pneus","sob orçamento"],["Diagnóstico","30€"]],"Ligar agora"]};
+const D={
+"Restaurante":["#7A2E1D","Comida caseira e pratos do dia.",[["Bitoche à Casa","9,50€"],["Bacalhau à Brás","11,00€"],["Menu Almoço","8,50€"]],"Ver cardápio","Tasca do Cais","linear-gradient(135deg,#4A180D,#A8442A)","demo-start.html","Nod Start · Restaurante"],
+"Oficina":["#1E3A5F","Revisão clara e orçamento rápido.",[["Revisão Completa","desde 85€"],["Diagnóstico Auto","30€"],["Travões e Pneus","sob consulta"]],"Pedir orçamento","Garagem 7","linear-gradient(135deg,#102038,#2B588C)","demo-pro.html","Nod Pro · Oficina Auto"],
+"Barbearia":["#16302B","Marca a tua hora em 30 segundos.",[["Corte Clássico","13€"],["Barba à Navalha","9€"],["Corte + Barba","20€"]],"Marcar agora","Navalha 21","linear-gradient(135deg,#0D1F1C,#28594F)","demo-max.html","Nod Max · Barbearia"]
+};
+const I={
+"Restaurante":'<path d="M22 62h56a28 28 0 0 1-56 0zM16 62h68M50 24v10M34 28v8M66 28v8"/>',
+"Oficina":'<circle cx="50" cy="50" r="38"/><circle cx="50" cy="50" r="18"/><path d="M50 12v18M50 70v18M12 50h18M70 50h18"/>',
+"Barbearia":'<circle cx="25" cy="75" r="14"/><circle cx="75" cy="75" r="14"/><path d="M34 64L72 12M66 64L28 12"/>'
+};
+const art=k=>`<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" aria-hidden="true">${I[k]}</svg>`;
 const t=document.getElementById('tabs'),ph=document.getElementById('phone');
-function show(k){const[c,h,l,a]=D[k];ph.style.setProperty('--c',c);ph.innerHTML=`<span class="ph"><small>Exemplo: ${k}</small><b>${h}</b></span><span class="pb">${l.map(x=>`<span class="row"><span>${x[0]}</span><strong>${x[1]}</strong></span>`).join('')}<span class="cta">${a}</span></span>`;[...t.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k))}
-Object.keys(D).forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=()=>show(k);t.append(b)});show('Barbearia');
+let cur='Restaurante';
+function show(k){
+  cur=k;
+  const[c,h,l,a,n,g,,lbl]=D[k];
+  ph.style.setProperty('--c',c);
+  ph.innerHTML=`<span class="ph"><small>${lbl}</small><b>${h}</b></span><span class="pb">${l.map(x=>`<span class="row"><span>${x[0]}</span><strong>${x[1]}</strong></span>`).join('')}<span class="cta">${a}</span></span>`;
+  const w=document.getElementById('web');
+  w.style.setProperty('--g',g);
+  w.innerHTML=`<span class="nv"><span>${n}</span><span>${lbl}</span></span><span class="hr"><span><b>${h}</b><em>${a}</em></span>${art(k)}</span><span class="tri">${l.map(x=>`<span>${x[0]}<strong>${x[1]}</strong></span>`).join('')}</span>`;
+  [...t.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))
+}
+Object.keys(D).forEach(k=>{const b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=D[k][7];b.onclick=()=>show(k);t.append(b)});
+show('Restaurante');
+
+const $=i=>document.getElementById(i),dlg=$('dlg'),frame=$('demo-frame'),fwrap=$('fwrap');
+function openDemo(k,mobile=false){
+  const[,,,,,,url,lbl]=D[k];
+  $('dtitle').textContent='Demo: '+lbl;
+  $('dext').href=url;
+  frame.src=url;
+  fwrap.classList.toggle('tel',mobile);
+  $('vpc').classList.toggle('on',!mobile);
+  $('vtel').classList.toggle('on',mobile);
+  dlg.showModal();
+}
+$('lap').onclick=()=>openDemo(cur,false);
+$('phone').onclick=()=>openDemo(cur,true);
+document.querySelectorAll('[data-demo]').forEach(b=>b.onclick=()=>openDemo(b.dataset.demo,false));
+$('x').onclick=()=>{dlg.close();frame.src='about:blank'};
+$('vpc').onclick=()=>{fwrap.classList.remove('tel');$('vpc').classList.add('on');$('vtel').classList.remove('on')};
+$('vtel').onclick=()=>{fwrap.classList.add('tel');$('vtel').classList.add('on');$('vpc').classList.remove('on')};
+
 document.querySelectorAll('[data-p]').forEach(a=>a.onclick=()=>document.getElementById('p').value=a.dataset.p);
-// Para envio direto, colar aqui o endereço do Formspree (ou serviço semelhante)
 const ENDPOINT='';
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();const f=e.target,d=new FormData(f),av=document.getElementById('aviso');
 const assunto='Proposta para '+d.get('b'),texto=`Olá, sou ${d.get('n')} (${d.get('b')}).\nPacote: ${d.get('p')}\n\n${d.get('m')}`;
@@ -1072,29 +1142,11 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 const W=['da tua porta.','do teu balcão.','da tua cadeira.','da tua mesa.'],r=document.getElementById('rot');let i=0,j=0,auto=true;
 setInterval(()=>{r.textContent=W[i=(i+1)%W.length];r.classList.remove('pop');void r.offsetWidth;r.classList.add('pop')},2500);
 const K=Object.keys(D);t.addEventListener('click',()=>auto=false);
-setInterval(()=>{if(auto){show(K[j=(j+1)%K.length]);ph.classList.remove('pop')}},3000);
+setInterval(()=>{if(auto){show(K[j=(j+1)%K.length])}},3500);
 if('IntersectionObserver'in window){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}));
 document.querySelectorAll('main section').forEach(x=>{x.classList.add('rv');o.observe(x)})}}
 
 addEventListener('scroll',()=>{const h=document.documentElement;document.getElementById('bar').style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)||0})`},{passive:true});
-
-const X={"Barbearia":["Navalha 21","linear-gradient(135deg,#0F2027,#2C5364)","Ter a sáb, 10h às 20h"],"Café":["Café Alvorada","linear-gradient(135deg,#5A2E0E,#D08B45)","Todos os dias, 7h às 19h"],
-"Estética":["Atelier Lis","linear-gradient(135deg,#4A1942,#D4689A)","Seg a sáb, 9h às 19h"],"Oficina":["Garagem 7","linear-gradient(135deg,#1C1C1C,#C0392B)","Seg a sex, 8h30 às 18h"]};
-const $=i=>document.getElementById(i),dlg=$('dlg'),site=$('site');
-function open_(k){const[n,g,hr]=X[k],[,h,l,a]=D[k];site.style.setProperty('--g',g);site.innerHTML=`<div class="sh"><small>${n}</small><h3>${h}</h3><span class="btn">${a}</span></div><div class="sc">${l.map(x=>`<div>${x[0]}<strong>${x[1]}</strong></div>`).join('')}</div><div class="sf"><p><b>Horário:</b> ${hr}</p><p>Site de demonstração. Negócio e preços inventados.</p></div>`;dlg.showModal();dlg.scrollTop=0}
-$('x').onclick=()=>dlg.close();$('vpc').onclick=()=>site.classList.remove('tel');$('vtel').onclick=()=>site.classList.add('tel');
-
-const I={"Barbearia":'<circle cx="25" cy="75" r="14"/><circle cx="75" cy="75" r="14"/><path d="M34 64L72 12M66 64L28 12"/>',
-"Café":'<path d="M18 42h52v18a26 26 0 0 1-52 0zM70 48h6a11 11 0 0 1 0 22h-8M14 92h60M34 30c-8-10 8-12 0-22M54 30c-8-10 8-12 0-22"/>',
-"Estética":'<circle cx="50" cy="50" r="10"/><path d="M50 40C30 20 40 6 50 6s20 14 0 34M60 50c20-20 34-10 34 0S80 70 60 50M50 60c20 20 10 34 0 34S30 80 50 60M40 50C20 70 6 60 6 50s14-20 34 0"/>',
-"Oficina":'<circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="20"/><path d="M50 10v20M50 70v20M10 50h20M70 50h20"/>'};
-const art=k=>`<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" aria-hidden="true">${I[k]}</svg>`;
-let cur='Barbearia';const base=show;
-show=k=>{base(k);cur=k;const[n,g]=X[k],[,h,l,a]=D[k],w=document.getElementById('web');w.style.setProperty('--g',g);
-w.innerHTML=`<span class="nv"><span>${n}</span><span>Serviços · Horário · Contacto</span></span><span class="hr"><span><b>${h}</b><em>${a}</em></span>${art(k)}</span><span class="tri">${l.map(x=>`<span>${x[0]}<strong>${x[1]}</strong></span>`).join('')}</span>`};
-const op=open_;open_=k=>{op(k);document.querySelector('.sh').insertAdjacentHTML('beforeend',art(k))};
-document.getElementById('lap').onclick=document.getElementById('phone').onclick=()=>open_(cur);
-show(cur);
 
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver'in window){
 document.documentElement.classList.add('anim');

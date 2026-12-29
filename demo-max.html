@@ -1,0 +1,85 @@
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navalha 21 — Barbearia &amp; Marcações (Demo Nod Max)</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;background:#0F1413;color:#F3F5F4}
+.demo-bar{background:#000;color:#fff;font-size:.82rem;padding:8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #ffffff1a}
+.demo-bar span{color:#B6F23A;font-weight:700}
+.demo-bar a{color:#fff;text-decoration:underline}
+.w{max-width:940px;margin:auto;padding:0 20px}
+header{padding:48px 0 40px;background:radial-gradient(circle at 80% 10%,#1E423B,#0F1413 65%)}
+.pill{display:inline-block;background:#B6F23A;color:#0F1413;font-weight:700;font-size:.78rem;padding:4px 12px;border-radius:99px;margin-bottom:14px}
+h1{font-size:clamp(2.3rem,6vw,3.8rem);line-height:1.03;margin:0 0 12px;max-width:14ch}
+header p{color:#B8C4C0;max-width:48ch;margin:0 0 24px}
+.book-box{background:#17201E;border:1.5px solid #2A3A36;border-radius:28px;padding:clamp(22px,4vw,36px);margin:20px 0 56px}
+.step-title{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:#B6F23A;font-weight:700;margin:22px 0 10px}
+.step-title:first-child{margin-top:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.opt{background:#0F1413;border:1.5px solid #2A3A36;color:#fff;border-radius:16px;padding:14px;text-align:left;font:inherit;cursor:pointer;transition:border-color .2s,background .2s}
+.opt.on{border-color:#B6F23A;background:#202E2A}
+.opt b{display:block;font-size:1.05rem}
+.opt small{color:#9FB0AA;font-size:.85rem}
+.hours{display:flex;flex-wrap:wrap;gap:8px}
+.hr{background:#0F1413;border:1.5px solid #2A3A36;color:#fff;padding:9px 15px;border-radius:99px;font:600 .92rem/1 inherit;cursor:pointer}
+.hr.on{background:#B6F23A;color:#0F1413;border-color:#B6F23A}
+.resumo{margin-top:26px;padding-top:22px;border-top:1px solid #2A3A36;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.btn{background:#B6F23A;color:#0F1413;border:0;font:700 1rem/1.2 inherit;padding:15px 28px;border-radius:99px;cursor:pointer}
+.ok-msg{background:#1F3A2E;border:1px solid #B6F23A;color:#fff;padding:16px 20px;border-radius:16px;margin-top:18px;display:none}
+footer{text-align:center;padding:24px;color:#8A9994;font-size:.88rem;border-top:1px solid #ffffff12}
+</style></head><body>
+<div class="demo-bar"><div><span>DEMO NOD MAX (desde 900€)</span> · Sistema de marcações à medida</div><a href="index.html#pacotes">Voltar à Nod Studio</a></div>
+<header><div class="w">
+<span class="pill">Navalha 21 · Barbearia Contemporânea</span>
+<h1>Escolhe o barbeiro e marca em 30 segundos.</h1>
+<p>Sem esperas nem chamadas. Escolhe o serviço, o profissional e a hora livre diretamente abaixo.</p>
+</div></header>
+
+<main class="w">
+<div class="book-box">
+<div class="step-title">1. Escolhe o serviço</div>
+<div class="opts" id="sv">
+<button type="button" class="opt on" data-v="Corte Clássico · 13€"><b>Corte Clássico</b><small>30 min · 13€</small></button>
+<button type="button" class="opt" data-v="Corte + Barba · 20€"><b>Corte + Barba</b><small>45 min · 20€</small></button>
+<button type="button" class="opt" data-v="Barba à Navalha · 9€"><b>Barba à Navalha</b><small>20 min · 9€</small></button>
+</div>
+
+<div class="step-title">2. Escolhe o barbeiro</div>
+<div class="opts" id="bb">
+<button type="button" class="opt on" data-v="Tiago M."><b>Tiago M.</b><small>Especialista em fade</small></button>
+<button type="button" class="opt" data-v="Diogo R."><b>Diogo R.</b><small>Corte clássico &amp; barba</small></button>
+<button type="button" class="opt" data-v="Sem preferência"><b>Primeiro disponível</b><small>Mais horários livres</small></button>
+</div>
+
+<div class="step-title">3. Horário disponível (Amanhã)</div>
+<div class="hours" id="hs">
+<button type="button" class="hr" data-v="10:00">10:00</button>
+<button type="button" class="hr on" data-v="11:30">11:30</button>
+<button type="button" class="hr" data-v="15:00">15:00</button>
+<button type="button" class="hr" data-v="16:30">16:30</button>
+<button type="button" class="hr" data-v="18:00">18:00</button>
+</div>
+
+<div class="resumo">
+<div><small style="color:#9FB0AA;display:block">Resumo da marcação</small><strong id="sum" style="font-size:1.15rem">Corte Clássico · 13€ com Tiago M. às 11:30</strong></div>
+<button type="button" class="btn" id="confirm">Confirmar marcação</button>
+</div>
+<div class="ok-msg" id="ok"></div>
+</div>
+</main>
+<footer>Site de demonstração criado pela <strong>Nod Studio</strong> · Exemplo do pacote Nod Max (sistema de marcações).</footer>
+<script>
+let s='Corte Clássico · 13€',b='Tiago M.',h='11:30';
+const upd=()=>document.getElementById('sum').textContent=`${s} com ${b} às ${h}`;
+const bind=(id,cls,cb)=>document.querySelectorAll(`#${id} .${cls}`).forEach(el=>el.onclick=()=>{
+  document.querySelectorAll(`#${id} .${cls}`).forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');cb(el.dataset.v);upd();
+});
+bind('sv','opt',v=>s=v);bind('bb','opt',v=>b=v);bind('hs','hr',v=>h=v);
+document.getElementById('confirm').onclick=()=>{
+  const ok=document.getElementById('ok');
+  ok.style.display='block';
+  ok.innerHTML=`<strong>Marcação simulada com sucesso!</strong> ${s} com <b>${b}</b> às <b>${h}</b>. Num site Nod Max real, o cliente recebe confirmação automática por email ou WhatsApp.`;
+};
+</script></body></html>
