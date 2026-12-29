@@ -1012,7 +1012,7 @@ html,body{overflow-x:clip}
 <section id="contacto"><h2>Bora falar?</h2><form id="f">
 <p class="frase">Olá! Sou <input name="n" required placeholder="o teu nome" aria-label="O teu nome"> e o meu negócio é <input name="b" required placeholder="nome do negócio" aria-label="Nome do negócio">. Quero saber mais sobre <select name="p" id="p" aria-label="Pacote"><option>Ainda não sei</option><option>Nod Start</option><option>Nod Pro</option><option>Nod Max</option><option>Nod Care</option></select>.</p>
 <textarea name="m" rows="2" placeholder="Queres acrescentar alguma coisa?" aria-label="Mensagem"></textarea>
-<div class="fim"><button class="btn">Enviar por email</button><a href="mailto:geral@nodstudio.pt">geral@nodstudio.pt</a></div><p id="aviso" role="status" hidden>Se o email não abriu: <a id="gmail" target="_blank" rel="noopener">abrir no Gmail</a> ou <button type="button" id="copiar">copiar a mensagem</button></p></form></section>
+<div class="fim"><button class="btn">Enviar por email</button><a href="mailto:contactonodstudio@gmail.com">contactonodstudio@gmail.com</a></div><p id="aviso" role="status" hidden>Se o email não abriu: <a id="gmail" target="_blank" rel="noopener">abrir no Gmail</a> ou <button type="button" id="copiar">copiar a mensagem</button></p></form></section>
 </main><footer><div class="w">Nod Studio. O ponto de ligação do teu negócio.</div></footer>
 <script>
 const D={"Barbearia":["#1F3A5F","Corte certo, sem esperas.",[["Corte","12€"],["Barba","8€"],["Corte e barba","18€"]],"Marcar hora"],
@@ -1028,9 +1028,9 @@ const ENDPOINT='';
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();const f=e.target,d=new FormData(f),av=document.getElementById('aviso');
 const assunto='Proposta para '+d.get('b'),texto=`Olá, sou ${d.get('n')} (${d.get('b')}).\nPacote: ${d.get('p')}\n\n${d.get('m')}`;
 if(ENDPOINT){try{const r=await fetch(ENDPOINT,{method:'POST',body:d,headers:{Accept:'application/json'}});if(!r.ok)throw 0;f.reset();av.textContent='Pedido enviado. Obrigado!';av.hidden=false;return}catch{}}
-document.getElementById('gmail').href='https://mail.google.com/mail/?view=cm&to=geral@nodstudio.pt&su='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(texto);
-document.getElementById('copiar').onclick=ev=>navigator.clipboard.writeText('Para: geral@nodstudio.pt\nAssunto: '+assunto+'\n\n'+texto).then(()=>ev.target.textContent='copiada',()=>ev.target.textContent='não foi possível copiar');
-av.hidden=false;location.href='mailto:geral@nodstudio.pt?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(texto)};
+document.getElementById('gmail').href='https://mail.google.com/mail/?view=cm&to=contactonodstudio@gmail.com&su='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(texto);
+document.getElementById('copiar').onclick=ev=>navigator.clipboard.writeText('Para: contactonodstudio@gmail.com\nAssunto: '+assunto+'\n\n'+texto).then(()=>ev.target.textContent='copiada',()=>ev.target.textContent='não foi possível copiar');
+av.hidden=false;location.href='mailto:contactonodstudio@gmail.com?subject='+encodeURIComponent(assunto)+'&body='+encodeURIComponent(texto)};
 
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
 const W=['da tua porta.','do teu balcão.','da tua cadeira.','da tua mesa.'],r=document.getElementById('rot');let i=0,j=0,auto=true;
