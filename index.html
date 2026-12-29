@@ -156,30 +156,65 @@ section {
 .plan {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 4px 20px;
-  padding: 20px 0;
+  gap: 8px 20px;
+  padding: 24px 0;
   border-top: 1px solid #8886
+}
+.plan-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px
+}
+.tag {
+  font-size: .8rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #b6f23a;
+  color: #0e1116
+}
+.ideal {
+  grid-column: 1/-1;
+  margin: 2px 0 6px;
+  font-weight: 600;
+  color: var(--ink);
+  max-width: 65ch
 }
 .plan ul {
   grid-column: 1/-1;
   list-style: none;
   padding: 0;
-  margin: 0;
-  color: var(--mut)
+  margin: 0 0 8px;
+  color: var(--mut);
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+  gap: 6px 24px
 }
-.plan li {
-  display: inline
-}
-.plan li + li::before {
-  content: ", "
+.plan li::before {
+  content: "✓ ";
+  font-weight: 700;
+  color: var(--blue)
 }
 .plan a {
-  justify-self: start
+  justify-self: start;
+  font-weight: 600
 }
 .price {
   font-weight: 700;
   text-align: right;
   font-size: 1.5rem
+}
+.nota-precos {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: #8882;
+  color: var(--mut);
+  font-size: .95rem
+}
+.nota-precos strong {
+  color: var(--ink)
 }
 ol {
   padding-left: 22px
@@ -996,19 +1031,20 @@ html,body{overflow-x:clip}
 <div style="--b:#C9B8FF"><figure class="pic" role="img" aria-label="Exemplo de resumo mensal com gráfico de visitas"><b>Este mês (exemplo)</b><span class="bars"><i style="height:35%"></i><i style="height:50%"></i><i style="height:45%"></i><i style="height:70%"></i><i style="height:95%"></i></span><p><span>Visitas</span><b>240</b></p><p><span>Cliques para ligar</span><b>31</b></p><p><span>Cliques no WhatsApp</span><b>18</b></p><p><span>Página mais vista</span><b>Preços</b></p></figure><h3>Conta</h3><p>Com o Nod Care, recebes todos os meses as visitas e os cliques.</p><ul class="mais"><li>Quantas pessoas visitaram</li><li>Quantas carregaram para ligar</li><li>Que páginas viram mais</li><li>O que vale a pena melhorar</li></ul></div></div></section>
 <dialog id="dlg" aria-label="Site de exemplo"><div class="bar"><button type="button" id="vpc">PC</button><button type="button" id="vtel">Telemóvel</button><button type="button" id="x">Fechar</button></div><div id="site"></div></dialog>
 <div class="mq m2" aria-hidden="true"><div><span>Mais chamadas</span><span>Mais mensagens</span><span>Mais visitas</span><span>Menos perguntas repetidas</span><span>Mais chamadas</span><span>Mais mensagens</span><span>Mais visitas</span><span>Menos perguntas repetidas</span><span>Mais chamadas</span><span>Mais mensagens</span><span>Mais visitas</span><span>Menos perguntas repetidas</span><span>Mais chamadas</span><span>Mais mensagens</span><span>Mais visitas</span><span>Menos perguntas repetidas</span><span>Mais chamadas</span><span>Mais mensagens</span><span>Mais visitas</span><span>Menos perguntas repetidas</span><span>Mais chamadas</span><span>Mais mensagens</span><span>Mais visitas</span><span>Menos perguntas repetidas</span></div></div><section id="pacotes"><h2>Quanto custa</h2><div>
-<article class="plan"><h3>Nod Start</h3><div class="price">250€</div><ul><li>Site de uma página</li><li>Contactos, mapa e WhatsApp</li><li>Adaptado a telemóvel</li></ul><a href="#contacto" data-p="Nod Start">Escolher este</a></article>
-<article class="plan"><h3>Nod Pro</h3><div class="price">500€</div><ul><li>Até 5 páginas</li><li>Galeria e formulário</li><li>SEO básico</li></ul><a href="#contacto" data-p="Nod Pro">Escolher este</a></article>
-<article class="plan"><h3>Nod Max</h3><div class="price">desde 900€</div><ul><li>Marcações ou catálogo</li><li>Textos incluídos</li><li>À medida do negócio</li></ul><a href="#contacto" data-p="Nod Max">Escolher este</a></article>
-<article class="plan"><h3>Nod Care</h3><div class="price">25€/mês</div><ul><li>Alojamento e apoio</li><li>Pequenas alterações</li><li>Resumo mensal de visitas e cliques</li></ul><a href="#contacto" data-p="Nod Care">Escolher este</a></article></div></section>
+<article class="plan"><div class="plan-head"><h3>Nod Start</h3><span class="tag">3 a 5 dias úteis</span></div><div class="price">250€</div><p class="ideal">Ideal para negócios locais que precisam de presença imediata no telemóvel (barbearias, cafés, oficinas, lojas de bairro).</p><ul><li>Site de 1 página rápida e leve</li><li>Tabela de preços e serviços</li><li>Horário de funcionamento e dias de folga</li><li>Botão direto para WhatsApp, chamada e Google Maps</li><li>Ligação ao Instagram</li><li>1 ronda de ajustes incluída</li></ul><a href="#contacto" data-p="Nod Start">Escolher este</a></article>
+<article class="plan"><div class="plan-head"><h3>Nod Pro</h3><span class="tag">5 a 10 dias úteis</span></div><div class="price">500€</div><p class="ideal">Ideal para negócios estabelecidos que querem mostrar trabalhos, explicar serviços com detalhe e ganhar visibilidade no Google.</p><ul><li>Tudo o que está no Nod Start</li><li>Até 5 páginas separadas (Início, Serviços, Galeria, Sobre, Contactos)</li><li>Galeria de fotos otimizada</li><li>Formulário de pedido de orçamento ou contacto</li><li>Configuração base para pesquisas locais no Google (SEO local)</li><li>2 rondas de ajustes incluídas</li></ul><a href="#contacto" data-p="Nod Pro">Escolher este</a></article>
+<article class="plan"><div class="plan-head"><h3>Nod Max</h3><span class="tag">1 a 2 semanas</span></div><div class="price">desde 900€</div><p class="ideal">Ideal para negócios que precisam de automatizar marcações, mostrar catálogo extenso ou funcionalidades à medida.</p><ul><li>Tudo o que está no Nod Pro</li><li>Integração de sistema de marcações, reservas ou catálogo</li><li>Redação e organização dos textos do site incluída</li><li>Estrutura e secções desenhadas à medida do negócio</li><li>3 rondas de ajustes incluídas</li></ul><a href="#contacto" data-p="Nod Max">Escolher este</a></article>
+<article class="plan"><div class="plan-head"><h3>Nod Care</h3><span class="tag">Opcional · contínuo</span></div><div class="price">25€/mês</div><p class="ideal">Para donos de negócio que não querem preocupar-se com a parte técnica nem com atualizações do dia a dia.</p><ul><li>Alojamento rápido e monitorização técnica</li><li>Apoio direto para pequenas alterações (preços, fotos ou horários)</li><li>Relatório mensal simples de visitas e cliques (chamadas e WhatsApp)</li></ul><a href="#contacto" data-p="Nod Care">Escolher este</a></article></div>
+<p class="nota-precos"><strong>Transparência total:</strong> Pagamento 50% na adjudicação e 50% na entrega, antes da publicação. O domínio (ex.: <em>oseunegocio.pt</em>, ~12€ a 15€/ano) fica sempre em teu nome e não tens mensalidades obrigatórias.</p></section>
 <section id="processo"><h2>Como trabalhamos</h2><ol>
 <li><h3>Conversa</h3>Percebemos o teu negócio e o que precisas.</li>
 <li><h3>Proposta</h3>Recebes preço e prazo por escrito. Pagas 50% para começar.</li>
 <li><h3>Desenho</h3>Vês o site e pedes os ajustes combinados.</li>
 <li><h3>Publicação</h3>Pagas os restantes 50% e o site fica online.</li></ol></section>
 <section><h2>Perguntas frequentes</h2>
-<details><summary>Quanto tempo demora?</summary><p>Depende do pacote e da entrega de fotos e textos. O prazo fica escrito na proposta.</p></details>
-<details><summary>Preciso de já ter um domínio?</summary><p>Não. Ajudamos a escolher e a registar, e o custo é indicado na proposta.</p></details>
-<details><summary>O Nod Care é obrigatório?</summary><p>Não. É para quem quer apoio e alterações sem se preocupar.</p></details></section>
+<details><summary>Quanto tempo demora?</summary><p>Entre 3 a 5 dias úteis no Nod Start e 5 a 10 dias úteis no Nod Pro, após entrega das fotos e informações do negócio. O prazo fica escrito na proposta.</p></details>
+<details><summary>Preciso de já ter um domínio?</summary><p>Não. Ajudamos a escolher e a registar o domínio em teu nome (cerca de 12€ a 15€/ano), e o custo é indicado na proposta.</p></details>
+<details><summary>O Nod Care é obrigatório?</summary><p>Não. Sem o Nod Care o teu site pode ficar num alojamento gratuito sem mensalidades. O plano existe apenas para quem quer apoio contínuo e alterações incluídas.</p></details></section>
 <section id="contacto"><h2>Bora falar?</h2><form id="f">
 <p class="frase">Olá! Sou <input name="n" required placeholder="o teu nome" aria-label="O teu nome"> e o meu negócio é <input name="b" required placeholder="nome do negócio" aria-label="Nome do negócio">. Quero saber mais sobre <select name="p" id="p" aria-label="Pacote"><option>Ainda não sei</option><option>Nod Start</option><option>Nod Pro</option><option>Nod Max</option><option>Nod Care</option></select>.</p>
 <textarea name="m" rows="2" placeholder="Queres acrescentar alguma coisa?" aria-label="Mensagem"></textarea>
